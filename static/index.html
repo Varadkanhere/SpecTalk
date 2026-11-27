@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecTalk — Conversational Requirements Collector</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar: Sessions -->
+    <aside class="sidebar-left">
+      <div class="brand">
+        <div class="brand-logo">ST</div>
+        <div>
+          <h1>SpecTalk</h1>
+          <p>Discovery Interviewer</p>
+        </div>
+      </div>
+
+      <button id="new-session-btn" class="btn btn-primary btn-full">+ New Interview</button>
+
+      <div class="sidebar-section-title">Past Sessions</div>
+      <ul id="session-list" class="session-list"></ul>
+    </aside>
+
+    <!-- Center: Welcome or Chat -->
+    <main class="main-panel">
+      <header class="top-bar">
+        <div class="top-bar-title">
+          <h2 id="session-title">Welcome to SpecTalk</h2>
+          <span id="session-status-pill" class="pill pill-neutral hidden">Active</span>
+        </div>
+
+        <div id="top-bar-controls" class="top-bar-controls hidden">
+          <div class="mode-switch" role="group" aria-label="Interaction mode">
+            <button id="mode-text-btn" class="mode-btn active" data-mode="text">Text</button>
+            <button id="mode-voice-btn" class="mode-btn" data-mode="voice">Voice</button>
+          </div>
+
+          <button id="tts-toggle-btn" class="btn btn-ghost hidden" title="Toggle spoken replies">
+            Voice On
+          </button>
+
+          <button id="generate-spec-btn" class="btn btn-accent" disabled>
+            Generate Spec
+          </button>
+          <button id="view-spec-btn" class="btn btn-secondary hidden">
+            View Spec
+          </button>
+        </div>
+      </header>
+
+      <!-- Start Mode Picker -->
+      <section id="welcome-screen" class="welcome-screen">
+        <div class="welcome-card">
+          <span class="eyebrow">Client Discovery</span>
+          <h2>Turn a rough idea into a developer-ready spec.</h2>
+          <p class="welcome-subtitle">
+            Describe your project, and SpecTalk will ask one focused question at a time for anything
+            that's still missing—then generate a structured requirements document you can export as Markdown or PDF.
+          </p>
+
+          <div class="mode-cards">
+            <button id="start-text-btn" class="start-card">
+              <div class="start-icon">⌨️</div>
+              <h3>Start with Text</h3>
+              <p>Type your project idea and answer at your own pace. Switch to voice anytime.</p>
+            </button>
+
+            <button id="start-voice-btn" class="start-card">
+              <div class="start-icon">🎙️</div>
+              <h3>Start with Voice</h3>
+              <p>Speak naturally without being cut off. Switch back to text anytime.</p>
+            </button>
+          </div>
+          <p id="speech-support-note" class="speech-note"></p>
+        </div>
+      </section>
+
+      <!-- Active Chat Area -->
+      <section id="chat-screen" class="chat-screen hidden">
+        <div id="messages-container" class="messages-container"></div>
+
+        <!-- Voice Controls Banner -->
+        <div id="voice-controls" class="voice-controls hidden">
+          <div class="voice-action-row">
+            <button id="mic-btn" class="mic-btn" type="button">
+              <span class="mic-dot"></span>
+              <span id="mic-btn-label">Start Speaking</span>
+            </button>
+            <button id="voice-send-btn" class="btn btn-primary hidden" type="button">
+              Send Answer
+            </button>
+            <button id="voice-cancel-btn" class="btn btn-ghost hidden" type="button">
+              Clear
+            </button>
+          </div>
+          <div id="voice-status" class="voice-status">Click "Start Speaking" when you're ready — take your time, I won't interrupt.</div>
+          <div id="interim-transcript" class="interim-transcript hidden"></div>
+        </div>
+
+        <!-- Text Composer -->
+        <form id="chat-form" class="chat-form">
+          <textarea
+            id="message-input"
+            rows="2"
+            placeholder="Describe your project or answer the question... (Enter to send, Shift+Enter for new line)"
+          ></textarea>
+          <button id="send-btn" type="submit" class="btn btn-primary">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Right Sidebar: Live Developer Checklist -->
+    <aside class="sidebar-right">
+      <div class="checklist-header">
+        <div>
+          <h3>Developer Checklist</h3>
+          <p>Required before handoff</p>
+        </div>
+        <span id="checklist-progress-text" class="progress-badge">0 / 6</span>
+      </div>
+
+      <div class="progress-bar-track">
+        <div id="checklist-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+      </div>
+
+      <ul id="checklist-items" class="checklist-items"></ul>
+
+      <div id="ready-banner" class="ready-banner hidden">
+        <strong>Checklist complete!</strong>
+        <p>All 6 areas are covered. Click "Generate Spec" to review & export.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Spec Preview & Export Modal -->
+  <div id="spec-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">Generated Requirements Document</span>
+          <h2 id="spec-modal-title">Software Requirements Specification</h2>
+        </div>
+        <div class="modal-actions">
+          <button id="download-md-btn" class="btn btn-secondary">Download Markdown</button>
+          <button id="download-pdf-btn" class="btn btn-primary">Download PDF</button>
+          <button id="regenerate-spec-btn" class="btn btn-ghost">Regenerate</button>
+          <button id="close-modal-btn" class="btn btn-ghost">Close</button>
+        </div>
+      </div>
+      <div id="spec-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
